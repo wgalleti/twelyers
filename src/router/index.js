@@ -1,9 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 // Lazy loading dos componentes para code splitting
-const Home = () => import('../views/Home.vue')
-const Test = () => import('../views/Test.vue')
-const Results = () => import('../views/Results.vue')
+const Home = () => import(/* webpackChunkName: "home" */ '../views/Home.vue')
+const Test = () => import(/* webpackChunkName: "test" */ '../views/Test.vue')
+const Results = () => import(/* webpackChunkName: "results" */ '../views/Results.vue')
 
 const routes = [
   {

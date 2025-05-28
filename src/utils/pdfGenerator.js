@@ -5,8 +5,8 @@ let html2canvas = null
 const loadPDFLibraries = async () => {
   if (!jsPDF || !html2canvas) {
     const [jsPDFModule, html2canvasModule] = await Promise.all([
-      import('jspdf'),
-      import('html2canvas')
+      import(/* webpackChunkName: "jspdf" */ 'jspdf'),
+      import(/* webpackChunkName: "html2canvas" */ 'html2canvas')
     ])
     
     jsPDF = jsPDFModule.default

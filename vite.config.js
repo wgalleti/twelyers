@@ -38,35 +38,9 @@ export default defineConfig({
             'tailwind-merge'
           ]
         },
-        chunkFileNames: (chunkInfo) => {
-          const facadeModuleId = chunkInfo.facadeModuleId
-          if (facadeModuleId) {
-            if (facadeModuleId.includes('node_modules')) {
-              return 'vendor/[name]-[hash].js'
-            }
-            if (facadeModuleId.includes('src/views')) {
-              return 'views/[name]-[hash].js'
-            }
-            if (facadeModuleId.includes('src/components')) {
-              return 'components/[name]-[hash].js'
-            }
-          }
-          return 'chunks/[name]-[hash].js'
-        },
-        assetFileNames: (assetInfo) => {
-          const info = assetInfo.name.split('.')
-          const ext = info[info.length - 1]
-          if (/\.(css)$/.test(assetInfo.name)) {
-            return 'css/[name]-[hash].[ext]'
-          }
-          if (/\.(png|jpe?g|svg|gif|tiff|bmp|ico)$/i.test(assetInfo.name)) {
-            return 'images/[name]-[hash].[ext]'
-          }
-          if (/\.(woff2?|eot|ttf|otf)$/i.test(assetInfo.name)) {
-            return 'fonts/[name]-[hash].[ext]'
-          }
-          return 'assets/[name]-[hash].[ext]'
-        }
+        chunkFileNames: 'assets/[name]-[hash].js',
+        entryFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash].[ext]'
       }
     },
     terserOptions: {
